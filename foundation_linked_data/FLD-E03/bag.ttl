@@ -1,0 +1,24 @@
+@prefix : <#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix bag: 
+
+:Alice :thinks _:s1 .
+
+_:s1 rdf:type rdf:Statement ;
+     rdf:subject   :Pizza ;
+     rdf:predicate :is ;
+     rdf:object    :Healthy .
+
+:Bob :says _:s2 .
+
+_:s2 rdf:type rdf:Statement ;
+     rdf:subject   :Alice ;
+     rdf:predicate rdf:type ;
+     rdf:object    :Person .
+
+<http://example.org/bag.ttl> :contains _:s3 .
+
+_:s3 rdf:type rdf:Statement ;
+     rdf:subject   <#C01> ;
+     rdf:predicate <#mentions> ;
+     rdf:object    _:bn1 .

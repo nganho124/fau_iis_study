@@ -1,0 +1,64 @@
+@prefix : <#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:keanuReeves
+    # (a) Actor has a full name (string)
+    :fullName "Keanu Reeves"^^xsd:string ;
+
+    # (b) Actor's occupation is movie actor
+    :occupation :MovieActor ;
+
+    # (c) Actor acts in a movie
+    :actsIn :theMatrix ;
+
+    # (d) Actor has a number of appearances (int)
+    :appearances "114"^^xsd:int ;
+
+    # (e) Actor appears in a specific movie 
+    # (Note: (c) and (e) are similar; here we list another specific instance)
+    :appearsIn :johnWick ;
+
+    # (f) Actor plays a specific character
+    :playsCharacter :neo ;
+
+    # (g) Actor has a nationality
+    :nationality :Canadian ;
+
+    # (h) Actor has an IMDb id (string)
+    :imdbId "nm0000206"^^xsd:string ;
+
+    # (i) Actor has a specific height (Blank Node with value and unit)
+    :height [
+        :value "186"^^xsd:int ;
+        :unit "cm"^^xsd:string
+    ] ;
+
+    # (j) Actor has a specific net worth (Blank Node with value and unit)
+    :netWorth [
+        :value "380000000"^^xsd:int ;
+        :unit "USD"^^xsd:string
+    ] .
+
+# Movie Data
+:theMatrix
+    # (A) Movie is part of a franchise (boolean)
+    :isPartOfFranchise "true"^^xsd:boolean ;
+
+    # (B) Movie has an English name (RDFLiteral)
+    :movieName "The Matrix"@en ;
+
+    # (C) Movie was produced by a studio
+    :producedBy :warnerBros .
+
+# Studio Data
+:warnerBros
+    # (D) The studio has an English name (RDFLiteral)
+    :studioName "Warner Bros. Pictures"@en .
+
+# Additional Movie Data
+:inception
+    # (E) Another movie of your choice is produced by the same studio
+    :producedBy :warnerBros ;
+
+    # (F) The movie above has an English name (RDFLiteral)
+    :movieName "Inception"@en .
